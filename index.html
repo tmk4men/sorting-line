@@ -147,9 +147,7 @@
   .act:hover{transform:translateY(-3px);border-color:#455a6d;box-shadow:0 16px 36px rgba(0,0,0,.55)}
   .act:active{transform:translateY(0)}
   .act[disabled]{opacity:.4;cursor:not-allowed;filter:grayscale(.4)}
-  .act .ico{flex:0 0 auto;width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;
             background:radial-gradient(circle at 38% 30%,rgba(255,208,120,.22),rgba(255,176,32,.06));border:1px solid rgba(255,176,32,.25)}
-  .act .ico svg{width:26px;height:26px;stroke:var(--accent2);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
   .act .tx{display:flex;flex-direction:column;gap:4px;min-width:0}
   .act .tn{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:17px;font-weight:900;letter-spacing:.04em}
   .act .td{font-size:11px;color:var(--sub);line-height:1.4}
@@ -157,7 +155,6 @@
   /* 主導線（出勤）は一段強く */
   .act.primary{background:linear-gradient(160deg,rgba(72,54,20,.96),rgba(28,21,10,.98));border-color:rgba(255,176,32,.42)}
   .act.primary::before{width:5px;box-shadow:0 0 16px rgba(255,176,32,.55)}
-  .act.primary .ico{background:radial-gradient(circle at 38% 30%,rgba(255,208,120,.38),rgba(255,176,32,.12));
                     border-color:rgba(255,176,32,.5)}
   .act.primary .tn{color:#ffe3ac}
   .act .badge{font-size:10px;font-weight:800;letter-spacing:.06em;
@@ -203,9 +200,7 @@
                  color:#7fe0cd;background:rgba(91,214,196,.12);border:1px solid rgba(91,214,196,.35);
                  border-radius:999px;padding:3px 9px;white-space:nowrap}
   .card2 .cn{font-size:15.5px;font-weight:900;letter-spacing:.02em;display:flex;align-items:center;gap:9px}
-  .card2 .cn .ci{width:36px;height:36px;flex:0 0 auto;border-radius:11px;background:rgba(255,255,255,.055);
                  border:1px solid rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center}
-  .card2 .cn .ci svg{width:25px;height:25px}
   .card2 .cd{font-size:12.5px;color:var(--sub);line-height:1.6}
   /* 金額は左、コスト系は右。折り返したら右列は次の行へ */
   .card2 .cm{display:flex;justify-content:space-between;align-items:baseline;gap:6px 14px;flex-wrap:wrap}
@@ -302,7 +297,6 @@
   @media (max-width:520px){
     .acts{gap:9px}
     .act{padding:13px 12px;gap:10px}
-    .act .ico{width:42px;height:42px}
     .act .tn{font-size:16px}
     .act .td{font-size:10.5px;line-height:1.35}
     .status{padding:12px 13px 11px}
@@ -318,6 +312,67 @@
     .act.wide{grid-column:auto}
     .list{max-width:1000px;width:100%;align-self:center}
   }
+
+  /* ===== 題材の物で見せる（2026-11-22）: 状態は家計簿のメモ、出勤先は求人票、明細は紙のまま ===== */
+  .brand small::after{background:rgba(255,176,32,.4)}
+  /* 家計簿のメモ: 罫線の紙を少し傾けて貼る */
+  .status{background:#efe9d8;color:#2b2a27;border:none;border-radius:2px;transform:rotate(-.6deg);
+    box-shadow:0 2px 0 rgba(0,0,0,.25),0 10px 22px rgba(0,0,0,.35);
+    background-image:repeating-linear-gradient(180deg,transparent 0 23px,rgba(60,90,140,.16) 23px 24px);
+    border-left:3px solid #c8584f}
+  .status .money .k,.status .meta i,.gauge .gk,.lvrow{color:#6b6458}
+  .status .money .v{color:#2b2a27;text-shadow:none}
+  .status .meta b,.gauge .gv{color:#2b2a27}
+  .gauge .gb,.lvrow .gb{background:rgba(0,0,0,.09);border-radius:1px}
+  .gauge .gb i,.lvrow .gb i{border-radius:1px}
+  .lvrow{border-top:1px solid rgba(0,0,0,.18)}
+  .lvrow .lv{color:#2f6f87}.lvrow .rate b{color:#a0601a}
+  .lvrow .rent b{color:#b8322a!important}
+  /* 部屋のボタン: 出勤だけ厚みのある主役、ほかは文字だけの控えめな札 */
+  .act{background:rgba(14,18,24,.78);border:1px solid rgba(255,255,255,.12);border-radius:6px;box-shadow:none;padding:12px 14px}
+  .act::before{display:none}
+  .act:hover{transform:none;box-shadow:none;border-color:rgba(255,255,255,.3)}
+  .act.primary{background:#f2a72a;border:none;border-radius:6px;box-shadow:0 4px 0 #9c6510,0 10px 20px rgba(0,0,0,.4)}
+  .act.primary .tn{color:#20170a}.act.primary .td{color:#4a3510}
+  .act.primary:active{transform:translateY(3px);box-shadow:0 1px 0 #9c6510}
+  .act .badge{background:rgba(0,0,0,.12);border-color:rgba(0,0,0,.25);color:#3a2808}
+  /* お知らせ: 枠なしの文 */
+  .notice .seg{background:none;border:none;padding:0}
+  .notice .seg.sum{color:var(--sub);font-size:11.5px}
+  .notice .seg.sum b{margin:0 3px 0 4px}
+  /* 一覧（求人票・遊び・買い物・食事）: 白い紙の票 */
+  .card2{background:#f4f1e6;color:#25272b;border:none;border-radius:2px;box-shadow:0 1px 0 rgba(0,0,0,.3),0 8px 18px rgba(0,0,0,.3)}
+  .card2::before{width:0;border-left:6px solid #c8584f}
+  .card2.c-reg::before{border-left-color:#2f8a6f}.card2.c-waste::before{border-left-color:#5e7f2c}
+  .card2::after{display:none}
+  .card2:hover:not([disabled]){transform:none;box-shadow:0 1px 0 rgba(0,0,0,.3),0 12px 24px rgba(0,0,0,.4)}
+  .card2 .cn{color:#1d1f23}
+  .card2 .cd{color:#5a5750}
+  .card2 .cw{color:#b8322a}
+  .card2 .cw .u{color:#7a756b}
+  .card2 .ct{color:#5a5750}
+  .card2 .ct .s-minus,.card2 .s-minus{color:#b8322a}
+  .card2 .lock{color:#b8322a;border:2px solid #b8322a;display:inline-block;align-self:flex-start;padding:2px 8px;transform:rotate(-2deg);border-radius:3px}
+  .card2[disabled]{opacity:.62;filter:grayscale(.5)}
+  #ovWork .card2 .cn::after{content:"求人";margin-left:auto;font-size:10px;font-weight:800;color:#8a847a;letter-spacing:.2em}
+  /* 音のボタン */
+  .mutebtn{width:auto;min-width:44px;padding:0 10px;font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--sub)}
+  .mutebtn.on{color:var(--accent)}
+  .card2[disabled]{opacity:1;filter:none;background:#d8d4c8}
+  .card2[disabled] .cn,.card2[disabled] .cw{color:#8a857a}
+  .overlay.center .scrim{background:rgba(8,10,14,.72)}
+  .btn{border-radius:8px}
+  .card2 .cw.mood{color:#6b6458}.card2 .cw.mood b{color:#6a3fa0}
+  .card2 .ct .s-time,.card2 .s-time{color:#6b6458}
+  /* 結果: 4マスの表をやめ、明細と同じ紙に書いた1列にする */
+  #ovEnd .result{display:block;background:#f6f3e8;color:#20242b;border:none;border-radius:2px;padding:8px 16px}
+  #ovEnd .result div{background:none;flex-direction:row;justify-content:space-between;align-items:baseline;padding:7px 0;border-bottom:1px dashed rgba(0,0,0,.16)}
+  #ovEnd .result div:last-child{border-bottom:none}
+  #ovEnd .result .k{font-size:12px;letter-spacing:.04em;color:#5a5750}
+  #ovEnd .result .v{font-size:18px;color:#20242b}
+  .card2 .s-stam{color:#a0601a}.card2 .s-health{color:#1d7a4f}.card2 .s-mood{color:#6a3fa0}
+  .notice .seg.sum{white-space:normal;flex:1 1 100%}
+  .notice .seg.sum b{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -359,7 +414,7 @@
             </div>
             <div class="lvrow">
               <span class="lv">Lv<b id="hLv">1</b></span>
-              <span class="gb"><i id="gXp" style="background:linear-gradient(90deg,#5bd6c4,#9ae6bd)"></i></span>
+              <span class="gb"><i id="gXp" style="background:#2f6f87"></i></span>
               <span class="rate">時給 <b id="hRate">100%</b></span>
               <span class="rent" id="hRentInfo"></span>
             </div>
@@ -370,20 +425,16 @@
 
         <div class="acts" id="homeActs">
           <button class="act primary hasbadge" id="aWork">
-            <span class="ico"><svg viewBox="0 0 24 24"><path d="M4 8h16v11H4z"/><path d="M9 8V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M4 13h16"/></svg></span>
             <span class="tx"><span class="tn">出勤する<b class="badge" id="workBadge"></b></span>
               <span class="td">バイトを選んで働く</span></span>
           </button>
           <button class="act" id="aPlay">
-            <span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="9" rx="4"/><path d="M8 12.5h-2m1-1v2"/><circle cx="16" cy="12" r=".6" fill="var(--accent2)" stroke="none"/><circle cx="18" cy="13.5" r=".6" fill="var(--accent2)" stroke="none"/></svg></span>
             <span class="tx"><span class="tn">遊ぶ</span><span class="td">気分をととのえる</span></span>
           </button>
           <button class="act" id="aShop">
-            <span class="ico"><svg viewBox="0 0 24 24"><path d="M6 8h12l-1 11H7z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></span>
             <span class="tx"><span class="tn">買い物</span><span class="td">部屋にモノを増やす</span></span>
           </button>
           <button class="act" id="aSleep">
-            <span class="ico"><svg viewBox="0 0 24 24"><path d="M20 14.5A7.5 7.5 0 0 1 9.5 4 7.5 7.5 0 1 0 20 14.5z"/></svg></span>
             <span class="tx"><span class="tn" id="sleepLabel">寝る</span><span class="td">買い物して一日を終える</span></span>
           </button>
         </div>
@@ -398,7 +449,7 @@
     <div class="overlay hide" id="ovWork">
       <div class="scrim"></div>
       <div class="sheet">
-        <div class="head"><div class="brand"><small>C L O C K　I N</small>どこで働く？</div>
+        <div class="head"><div class="brand">どこで働く？</div>
           <div class="note" id="workNote"></div></div>
         <div class="spacer" style="min-height:6px"></div>
         <div class="list" id="jobList"></div>
@@ -410,7 +461,7 @@
     <div class="overlay hide" id="ovPlay">
       <div class="scrim"></div>
       <div class="sheet">
-        <div class="head"><div class="brand"><small>H A V E　F U N</small>何して遊ぶ？</div>
+        <div class="head"><div class="brand">何して遊ぶ？</div>
           <div class="note" id="playNote"></div></div>
         <div class="spacer" style="min-height:6px"></div>
         <div class="list" id="playList"></div>
@@ -425,7 +476,7 @@
     <div class="overlay hide" id="ovShop">
       <div class="scrim"></div>
       <div class="sheet">
-        <div class="head"><div class="brand"><small>S H O P P I N G</small>買い物</div>
+        <div class="head"><div class="brand">買い物</div>
           <div class="note" id="shopNote"></div></div>
         <div class="spacer" style="min-height:6px"></div>
         <div class="list" id="shopList"></div>
@@ -448,14 +499,9 @@
             <div class="prow"><span id="pyCombo">コンボ手当</span><b id="pyComboV">¥0</b></div>
             <div class="prow minus"><span id="pyMiss">ミス控除</span><b id="pyMissV">¥0</b></div>
             <div class="prow total"><span>日給</span><b id="pyTotal">¥0</b></div>
+            <div class="prow mini stat"><span>処理 <b id="rCount">0</b>個　最高コンボ <b id="rCombo">0</b>　正確 <b id="rAcc">-</b></span><span>Lv <b id="rLv">1</b></span></div>
           </div>
-          <div class="result">
-            <div><span class="k">処理数</span><span class="v" id="rCount">0</span></div>
-            <div><span class="k">最高コンボ</span><span class="v" id="rCombo">0</span></div>
-            <div><span class="k">正確率</span><span class="v" id="rAcc">-</span></div>
-            <div><span class="k">獲得Lv</span><span class="v" id="rLv">1</span></div>
-          </div>
-          <div class="best" id="rXp"></div>
+                    <div class="best" id="rXp"></div>
           <button class="btn block" id="btnBackHome">部 屋 に 戻 る</button>
         </div>
       </div>
@@ -465,7 +511,7 @@
     <div class="overlay hide" id="ovMarket">
       <div class="scrim"></div>
       <div class="sheet">
-        <div class="head"><div class="brand"><small>S U P E R M A R K E T</small>何を食べる？</div>
+        <div class="head"><div class="brand">何を食べる？</div>
           <div class="note" id="marketNote"></div></div>
         <div class="spacer" style="min-height:6px"></div>
         <div class="list" id="marketList"></div>
@@ -529,6 +575,7 @@
   </div>
 </div>
 
+<script src="sfx.js?v=1"></script>
 <script>
 (() => {
 'use strict';
@@ -650,98 +697,61 @@ const MEALS = [
 // ============================================================
 //  サウンド ＆ BGM
 // ============================================================
-let AC = null;
-const ac = () => (AC = AC || new (window.AudioContext||window.webkitAudioContext)());
+// 録音素材だけを鳴らす（sfx.js の Snd）。出典は CREDITS.md
 let SND_MUTED = false;
 try{ SND_MUTED = localStorage.getItem('arubaiter.muted') === '1'; }catch(e){}
-
-function tone(freq, dur, type='sine', vol=.15, slideTo=null){
-  if(SND_MUTED) return;
-  try{
-    const c = ac(), t = c.currentTime;
-    const o = c.createOscillator(), g = c.createGain();
-    o.type = type; o.frequency.setValueAtTime(freq, t);
-    if(slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t+dur);
-    g.gain.setValueAtTime(.0001, t);
-    g.gain.linearRampToValueAtTime(vol, t+.008);
-    g.gain.exponentialRampToValueAtTime(.0001, t+dur);
-    o.connect(g).connect(c.destination);
-    o.start(t); o.stop(t+dur+.02);
-  }catch(e){}
-}
-function noise(dur=.12, vol=.12, cut=900){
-  if(SND_MUTED) return;
-  try{
-    const c = ac(), sr = c.sampleRate, len = Math.max(1, Math.floor(sr*dur));
-    const buf = c.createBuffer(1, len, sr), d = buf.getChannelData(0);
-    for(let i=0;i<len;i++) d[i] = (Math.random()*2-1)*(1 - i/len);
-    const s = c.createBufferSource(); s.buffer = buf;
-    const g = c.createGain(); g.gain.value = vol;
-    const f = c.createBiquadFilter(); f.type='lowpass'; f.frequency.value = cut;
-    s.connect(f).connect(g).connect(c.destination); s.start();
-  }catch(e){}
-}
+Snd.muted = SND_MUTED;
+const SN = n => 'snd/' + n + '.mp3';
+Snd.def({
+  step:[SN('step1'),SN('step2'),SN('step3')], empty:SN('empty'), pick:[SN('grab1'),SN('grab2'),SN('grab3')],
+  land:[SN('land1'),SN('land2'),SN('land3')], half:[SN('heavy1'),SN('heavy2')], wrong:SN('wrong'),
+  drop:[SN('drop1'),SN('drop2')], level:SN('level'), change:SN('bell'), over:SN('over'),
+  coin:SN('coin'), cash:[SN('cash1'),SN('cash2')], beep:SN('beep'), buy:SN('buy'), click:SN('click'),
+});
 const SFX = {
-  step:   () => { noise(.045,.05,420); tone(150,.04,'sine',.05); },
-  empty:  () => { tone(240,.05,'sine',.05); },
-  pick:   () => { tone(920,.06,'triangle',.12); tone(1380,.09,'sine',.07); },
-  land:   () => { noise(.09,.09,600); tone(180,.09,'sine',.08); },
-  half:   () => { tone(340,.07,'square',.09); },
-  wrong:  () => { tone(190,.24,'sawtooth',.13,88); noise(.18,.1); },
-  drop:   () => { tone(130,.34,'square',.12,58); noise(.3,.14,500); },
-  level:  () => { [523,659,784,1046].forEach((f,i)=>setTimeout(()=>tone(f,.14,'triangle',.1),i*68)); },
-  change: () => { [880,660,880,660].forEach((f,i)=>setTimeout(()=>tone(f,.13,'square',.075),i*130)); },
-  over:   () => { [392,349,294,220].forEach((f,i)=>setTimeout(()=>tone(f,.38,'sawtooth',.1),i*165)); },
-  coin:   () => { tone(1180,.05,'square',.09); tone(1760,.07,'sine',.05); },
-  cash:   () => { tone(660,.05,'square',.09); setTimeout(()=>tone(990,.09,'triangle',.09),55); noise(.05,.05,1200); },
-  beep:   () => { tone(1400,.05,'square',.07); },
-  buy:    () => { [660,880,1320].forEach((f,i)=>setTimeout(()=>tone(f,.12,'triangle',.09),i*70)); },
+  step:  () => Snd.play('step', {vol:.35}),
+  empty: () => Snd.play('empty', {vol:.4}),
+  pick:  () => Snd.play('pick', {vol:.8}),
+  land:  () => Snd.play('land', {vol:.6}),
+  half:  () => Snd.play('half', {vol:.7}),
+  wrong: () => { Snd.play('wrong', {vol:.8}); Snd.duck(.5,.6); },
+  drop:  () => Snd.play('drop', {vol:.8}),
+  level: () => { Snd.play('level', {vol:.7, jitter:0}); Snd.duck(.4,1.2); },
+  change:() => Snd.play('change', {vol:.6, jitter:0}),
+  over:  () => { Snd.play('over', {vol:.8, jitter:0}); Snd.duck(.3,1.8); },
+  coin:  () => Snd.play('coin', {vol:.5}),
+  cash:  () => Snd.play('cash', {vol:.6}),
+  beep:  () => Snd.play('beep', {vol:.6}),
+  buy:   () => Snd.play('buy', {vol:.6, jitter:0}),
 };
-
-const BGM = {
-  timer:null, step:0, type:null,
-  P:{
-    room:    {ms:470, vol:.045, bass:[147,0,110,0,131,0,98,0],   lead:[0,294,0,349,0,392,0,330]},
-    work:    {ms:300, vol:.05,  bass:[98,98,131,131,110,110,147,147], lead:[392,0,523,0,440,0,587,0]},
-    register:{ms:340, vol:.045, bass:[131,0,165,0,175,0,147,0], lead:[0,523,0,440,0,494,0,392]},
-  }
+// 場面ごとの音: 部屋は窓の外の通りと低い音の曲、仕分けはベルトの機械音だけ、レジは店の曲
+const SCENE_SND = {
+  room:     {amb:[SN('amb_street'), .35], bgm:[SN('bgm_room'), .22]},
+  work:     {amb:[SN('amb_line'), .4],   bgm:null},
+  register: {amb:null,                   bgm:[SN('bgm_store'), .2]},
 };
-function bgmTick(){
-  const p = BGM.P[BGM.type]; if(!p) return;
-  const i = BGM.step % p.bass.length;
-  if(p.bass[i]) tone(p.bass[i], p.ms/1000*.9, 'triangle', p.vol);
-  if(p.lead[i]) tone(p.lead[i], p.ms/1000*.8, 'sine', p.vol*.8);
-  BGM.step++;
-}
+const BGM = { type:null };
 function startBGM(type){
   BGM.type = type;
-  if(SND_MUTED){ stopTimer(); return; }
-  stopTimer(); BGM.step = 0;
-  try{ ac().resume(); }catch(e){}
-  BGM.timer = setInterval(bgmTick, BGM.P[type].ms);
+  const c = SCENE_SND[type] || {};
+  Snd.loop('amb', c.amb ? c.amb[0] : null, c.amb ? c.amb[1] : 0);
+  Snd.loop('bgm', c.bgm ? c.bgm[0] : null, c.bgm ? c.bgm[1] : 0);
 }
-function stopTimer(){ if(BGM.timer){ clearInterval(BGM.timer); BGM.timer = null; } }
-function stopBGM(){ stopTimer(); BGM.type = null; }
+function stopBGM(){ BGM.type = null; Snd.loop('amb', null); Snd.loop('bgm', null); }
 function applyMute(){
   const b = $('btnMute');
   b.classList.toggle('on', !SND_MUTED);
-  b.innerHTML = SND_MUTED
-    ? '<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l4 6M21 9l-4 6" stroke="#8698ab" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>'
-    : '<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8a5 5 0 0 1 0 8M18.5 6a8 8 0 0 1 0 12" stroke="#ffb020" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>';
-  if(SND_MUTED) stopTimer();
-  else if(BGM.type) startBGM(BGM.type);
+  b.textContent = SND_MUTED ? '音 切' : '音 入';
+  Snd.setMute(SND_MUTED);
 }
 $('btnMute').addEventListener('click', () => {
   SND_MUTED = !SND_MUTED;
   try{ localStorage.setItem('arubaiter.muted', SND_MUTED?'1':'0'); }catch(e){}
-  applyMute();
+  Snd.init(); applyMute();
 });
-// 最初のタップで音声を解放
-window.addEventListener('pointerdown', function once(){
-  try{ ac().resume(); }catch(e){}
-  if(!SND_MUTED && BGM.type && !BGM.timer) startBGM(BGM.type);
-  window.removeEventListener('pointerdown', once);
-}, {once:true});
+// 最初のタップで音を出せるようにする（iOS は操作の中でしか鳴らない）
+window.addEventListener('pointerdown', () => { Snd.init(); if(BGM.type) startBGM(BGM.type); }, {once:true});
+window.addEventListener('pointerdown', () => Snd.init());
 
 // ============================================================
 //  状態
@@ -949,7 +959,7 @@ function tryPick(b){
     burst(b.x, b.y, b.express ? '63,209,139' : '255,176,32', b.express?22:13);
     ring(b.x, b.y, b.express ? '63,209,139' : '255,215,150');
     floatText(b.x, b.y - 28, '+'+add + (m>1 ? `  x${m}` : ''), b.express ? '#3fd18b' : '#ffe0a3', b.express?30:26);
-    SFX.pick(); if(b.express) tone(1568,.13,'sine',.09);
+    SFX.pick(); if(b.express) SFX.change();
     if(S.clearedInLevel >= CFG.clearPerLevel) levelUp();
     updateHUD();
   }else{
@@ -1090,7 +1100,7 @@ function regDispense(d){
   denomKind(d) === 'bill' ? SFX.cash() : SFX.coin();
 }
 function regRemove(d){
-  if(REG.tray[d] > 0){ REG.tray[d]--; tone(300,.05,'sine',.05); }
+  if(REG.tray[d] > 0){ REG.tray[d]--; SFX.coin(); }
 }
 function regSubmit(){
   const c = REG.cust; if(!c) return;
@@ -1101,7 +1111,7 @@ function regSubmit(){
     const m = multiplier();
     const add = 100*m + Math.round(c.pat*60);
     S.score += add;
-    SFX.cash(); setTimeout(()=>tone(1320,.12,'triangle',.08),60);
+    SFX.cash();
     ring(LAY.W*0.5, LAY.H*0.24, '63,209,139');
     floatText(LAY.W*0.5, LAY.H*0.2, 'ありがとうございました  +'+add, '#3fd18b', 24);
     if(S.clearedInLevel >= CFG.clearPerLevel) levelUp();
@@ -1140,7 +1150,7 @@ function regPointer(p){
       if(r.type === 'den')   regDispense(r.val);
       else if(r.type==='tray') regRemove(r.val);
       else if(r.type==='ok')   regSubmit();
-      else if(r.type==='clr'){ REG.tray = {}; tone(260,.06,'sine',.05); }
+      else if(r.type==='clr'){ REG.tray = {}; Snd.play('click',{vol:.4}); }
       return;
     }
   }
@@ -1162,8 +1172,7 @@ document.querySelectorAll('[data-dir]').forEach(el => {
 $('btnGrab').addEventListener('pointerdown', e => { e.preventDefault(); grab(); });
 document.addEventListener('visibilitychange', () => {
   S.paused = document.hidden;
-  if(document.hidden) stopTimer();
-  else { last = performance.now(); if(!SND_MUTED && BGM.type) startBGM(BGM.type); }
+  if(!document.hidden) last = performance.now();   // 音の停止と再開は sfx.js が受け持つ
 });
 
 // ============================================================
@@ -2184,9 +2193,9 @@ function renderHome(){
   $('hMoney').textContent = yen(LIFE.money);
   $('hMoney').style.color = LIFE.money < 0 ? 'var(--ng)' : '';
   $('hShift').textContent = (RULES.maxShifts - LIFE.shifts) + '/' + RULES.maxShifts;
-  setGauge('gStam','vStam', LIFE.stamina, null, 'linear-gradient(90deg,#ffb020,#ffd479)', 30);
-  setGauge('gHealth','vHealth', LIFE.health, null, 'linear-gradient(90deg,#3fd18b,#9ae6bd)', 40);
-  setGauge('gMood','vMood', LIFE.mood, null, 'linear-gradient(90deg,#c78bff,#e2c2ff)', 25);
+  setGauge('gStam','vStam', LIFE.stamina, null, '#c9821a', 30);
+  setGauge('gHealth','vHealth', LIFE.health, null, '#3c8a5c', 40);
+  setGauge('gMood','vMood', LIFE.mood, null, '#7a5aa8', 25);
   $('hLv').textContent = LIFE.lv;
   $('hRate').textContent = Math.round(wageRate()*100) + '%';
   $('gXp').style.width = Math.min(100, LIFE.xp / xpNeed(LIFE.lv) * 100) + '%';
@@ -2205,9 +2214,7 @@ function renderHome(){
   const parts = [];
   if(LIFE.mood < 25) parts.push('<span class="seg warn"><em>注意</em>気分が沈んでいる（ミス可能回数 -1）</span>');
   if(LIFE.event) parts.push(`<span class="seg ev"><em>できごと</em>${LIFE.event}</span>`);
-  parts.push(`<span class="seg"><em>のこり</em><b>${RULES.days - LIFE.day + 1}日</b></span>`);
-  parts.push(`<span class="seg"><em>家賃</em><b>${yen(RULES.rent)}</b>/週</span>`);
-  parts.push(`<span class="seg"><em>引越し資金</em><b>${yen(RULES.goal)}</b></span>`);
+  parts.push(`<span class="seg sum">のこり<b>${RULES.days - LIFE.day + 1}日</b>　家賃<b>${yen(RULES.rent)}</b>/週　引越し資金<b>${yen(RULES.goal)}</b></span>`);
   $('hNotice').className = 'note notice';
   $('hNotice').innerHTML = parts.join('');
   showScreen('ovHome'); saveLife();
@@ -2220,11 +2227,6 @@ function stat(label, v, kind){                 // 体力=黄 体調=緑 気分=�
   return `<span>${label} <b class="${cls}">${sgn(v)}</b></span>`;
 }
 // ---------- 出勤先えらび ----------
-function jobIcon(rule){
-  if(rule==='register') return '<svg viewBox="0 0 24 24" fill="none" stroke="#5bd6c4" stroke-width="1.8"><rect x="4" y="10" width="16" height="9" rx="1.5"/><path d="M7 10V6h7l3 4"/><circle cx="9" cy="14.5" r="1"/></svg>';
-  if(rule==='swipe3')  return '<svg viewBox="0 0 24 24" fill="none" stroke="#8fd15b" stroke-width="1.8"><path d="M6 4v13a3 3 0 0 0 6 0V6"/><path d="M18 20V7a3 3 0 0 0-6 0v11"/></svg>';
-  return '<svg viewBox="0 0 24 24" fill="none" stroke="#ffd479" stroke-width="1.8"><rect x="4" y="7" width="16" height="12" rx="1.5"/><path d="M4 12h16M12 7v12"/></svg>';
-}
 function renderWork(){
   leaveWork(); S.scene = 'room';
   const el = $('jobList'); el.innerHTML = '';
@@ -2237,7 +2239,7 @@ function renderWork(){
     const b = document.createElement('button');
     b.className = 'card2 ' + cls; b.disabled = dis;
     b.innerHTML =
-      `<div class="cn"><span class="ci">${jobIcon(j.rule)}</span>${j.name}</div>` +
+      `<div class="cn">${j.name}</div>` +
       `<div class="cd">${j.desc}</div>` +
       `<div class="cm"><span class="cw">${yen(wage)}<span class="u">/時</span></span>` +
       `<span class="ct"><span>体力 <b class="s-minus">-${j.stamina}</b></span>` +
@@ -2252,22 +2254,6 @@ function renderWork(){
 }
 
 // ---------- 遊ぶ ----------
-function playIcon(id){
-  const sv = (col, inner) => `<svg viewBox="0 0 24 24" fill="none" stroke="${col}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;
-  if(id === 'drink')  return sv('#ffd479',   // 居酒屋＝ジョッキ
-    '<path d="M5.8 8.2h9v10.6a2.2 2.2 0 0 1-2.2 2.2H8a2.2 2.2 0 0 1-2.2-2.2z"/>' +
-    '<path d="M14.8 11h2.4a2.5 2.5 0 0 1 0 5h-2.4"/>' +
-    '<path d="M5.8 11.6h9" /><path d="M5.8 8.2h9v3.4h-9z" fill="#ffd479" fill-opacity=".3" stroke="none"/>' +
-    '<path d="M8.4 5.6V4.2M11.4 5.4V3.6M14.2 5.8V4.6" stroke-opacity=".75"/>');
-  if(id === 'gacha')  return sv('#5bd6c4',   // 課金＝スマホと当たりの輝き
-    '<rect x="5.2" y="2.8" width="10" height="18.4" rx="2.4"/><path d="M5.2 6.4h10M5.2 17.8h10"/>' +
-    '<rect x="7" y="8.4" width="6.4" height="7.4" rx="1" fill="#5bd6c4" fill-opacity=".25" stroke="none"/>' +
-    '<path d="M18.9 5.2l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z" fill="#5bd6c4" fill-opacity=".35"/>');
-  return sv('#c78bff',                       // ゲームセンター＝クレーンゲーム
-    '<rect x="3.4" y="3.4" width="17.2" height="17.2" rx="2.4"/><path d="M6.4 7h11.2"/><path d="M12 7v3.4"/>' +
-    '<path d="M9.7 14.8L12 10.4l2.3 4.4"/>' +
-    '<circle cx="12" cy="17.4" r="1.9" fill="#c78bff" fill-opacity=".35"/>');
-}
 function doPlay(pl){
   LIFE.money -= pl.cost;
   LIFE.stamina = clamp(LIFE.stamina + (pl.stamina||0), 0, 100);
@@ -2289,7 +2275,7 @@ function renderPlay(){
     const b = document.createElement('button'); b.className = 'card2'; b.disabled = broke;
     // 遊ぶ画面は「得るもの（気分）」を主役に、出費は右へ
     const gain = pl.gamble ? '気分 <b>？</b>' : `気分 <b>+${pl.mood}</b>`;
-    b.innerHTML = `<div class="cn"><span class="ci">${playIcon(pl.id)}</span>${pl.n}</div><div class="cd">${pl.d}</div>` +
+    b.innerHTML = `<div class="cn">${pl.n}</div><div class="cd">${pl.d}</div>` +
       `<div class="cm"><span class="cw mood">${gain}</span>` +
       `<span class="ct"><span class="s-minus">${pl.cost?('-'+yen(pl.cost)):'無料'}</span>` +
       `${pl.health?stat('体調', pl.health, 's-health'):''}` +
@@ -2308,22 +2294,13 @@ function buyItem(it){
   LIFE.money -= it.cost; LIFE.owned.push(it.id);
   SFX.buy(); saveLife(); toast(`${it.n} を買った。部屋に置いた。`); renderShop();
 }
-function shopIcon(id){
-  const sv = (col, inner) => `<svg viewBox="0 0 24 24" fill="none" stroke="${col}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;
-  if(id === 'plant')  return sv('#7fc96a', '<path d="M7.6 14.6h8.8l-1.1 6.6H8.7z"/><path d="M12 14.4V8.6"/><path d="M12 10.4c-3.4 0-4.6-2-4.8-4.6 2.8-.3 4.6 1.4 4.8 4.6z"/><path d="M12 11.6c.4-3.2 2.2-4.8 5-4.4-.2 2.8-1.6 4.4-5 4.4z"/>');
-  if(id === 'rug')    return sv('#d98cb0', '<rect x="2.8" y="7.4" width="18.4" height="9.2" rx="3.4"/><path d="M2.8 12h18.4" stroke-opacity=".5"/><path d="M2 8.6v6.8M22 8.6v6.8" stroke-opacity=".55"/>');
-  if(id === 'poster') return sv('#7fb2e8', '<rect x="3.4" y="4.4" width="17.2" height="15.2" rx="1.6"/><circle cx="9" cy="9.4" r="1.8" fill="#7fb2e8" fill-opacity=".4"/><path d="M4.6 17.4l4.6-5 3.2 3 2.6-2.4 3.4 4.4z"/>');
-  if(id === 'guitar') return sv('#d9a05b', '<path d="M9.4 21.2a4.4 4.4 0 0 1-1.6-8 3.6 3.6 0 0 0 3.4-3.6l4.4-4.4 2.6 2.6-4.4 4.4a3.6 3.6 0 0 0-3.6 3.4 4.4 4.4 0 0 1-.8 5.6z"/><circle cx="10.6" cy="16.4" r="1.4"/><path d="M17.4 3.6l3 3"/>');
-  if(id === 'fridge') return sv('#cfd6de', '<rect x="6.4" y="2.6" width="11.2" height="18.8" rx="2"/><path d="M6.4 10.2h11.2"/><path d="M9 6.2v2M9 13v2.4"/>');
-  return sv('#ff9a90', '<circle cx="6" cy="16.4" r="3.4"/><circle cx="18" cy="16.4" r="3.4"/><path d="M6 16.4l3.4-5h5.2l3.4 5"/><path d="M9.4 11.4l-1-2.6h3.2"/><path d="M14.6 11.4h3.4"/>');
-}
 function renderShop(){
   leaveWork(); S.scene = 'room';
   const el = $('shopList'); el.innerHTML = '';
   for(const it of SHOP){
     const owned = LIFE.owned.includes(it.id), broke = LIFE.money < it.cost;
     const b = document.createElement('button'); b.className = 'card2' + (owned ? ' owned' : ''); b.disabled = owned || broke;
-    b.innerHTML = `<div class="cn"><span class="ci">${shopIcon(it.id)}</span>${it.n}</div><div class="cd">${it.d}</div>` +
+    b.innerHTML = `<div class="cn">${it.n}</div><div class="cd">${it.d}</div>` +
       `<div class="cm">${owned ? '<span class="ct"><span class="s-health">部屋に飾ってある</span></span>' : `<span class="cw">-${yen(it.cost)}</span>`}</div>` +
       (owned ? '<div class="badge2">購入済み</div>' : broke ? '<div class="lock">お金が足りない</div>' : '');
     if(!owned && !broke) b.addEventListener('click', () => buyItem(it));
@@ -2412,32 +2389,13 @@ function backFromShift(){
 }
 
 // ---------- スーパー → 就寝 → 精算 ----------
-function mealIcon(id){
-  const sv = (col, inner) => `<svg viewBox="0 0 24 24" fill="none" stroke="${col}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;
-  if(id === 'set') return sv('#ffd479',      // 幕の内＝仕切りのある弁当箱・日の丸ごはん
-    '<rect x="2.4" y="5.4" width="19.2" height="13.2" rx="2.2"/><path d="M11.6 5.4v13.2M11.6 12h10"/>' +
-    '<circle cx="7" cy="12" r="3.1" fill="#fff" fill-opacity=".9" stroke="none"/><circle cx="7" cy="12" r="1.1" fill="#d9564a" stroke="none"/>' +
-    '<path d="M14.4 8.6h5.4M14.4 15.4h5.4" stroke-opacity=".55"/>');
-  if(id === 'bento') return sv('#d9c08a',    // のり弁＝海苔をしいた弁当箱
-    '<rect x="2.4" y="5.4" width="19.2" height="13.2" rx="2.2"/>' +
-    '<rect x="5.2" y="8.2" width="13.6" height="7.6" rx="1.2" fill="#2b3543" stroke="#8fa2b6" stroke-width="1.2"/>' +
-    '<circle cx="15.4" cy="12" r="1.5" fill="#d9564a" stroke="none"/>');
-  if(id === 'onigiri') return sv('#eef3f8',  // おにぎり2個
-    '<path d="M6.3 6.9l4.4 9.4H1.9z" fill="#eef3f8" fill-opacity=".16"/><path d="M16.1 6.9l4.4 9.4h-8.8z" fill="#eef3f8" fill-opacity=".16"/>' +
-    '<path d="M4.1 14h4.4M13.9 14h4.4" stroke="#9fb2c6" stroke-width="2.8"/>');
-  if(id === 'cup') return sv('#ff9a90',      // カップ麺
-    '<path d="M6.4 9.6h11.2l-1.3 9.8H7.7z"/><rect x="4.7" y="6.6" width="14.6" height="3" rx="1.2" fill="#ff9a90" fill-opacity=".28"/>' +
-    '<path d="M9.4 4.4c1.1-1 .1-1.9 1.1-2.9M14.1 4.4c1.1-1 .1-1.9 1.1-2.9" stroke-opacity=".7"/>');
-  return sv('#8698ab',                       // 我慢する＝からっぽの茶碗
-    '<path d="M3.4 11.4h17.2a8.6 8.6 0 0 1-17.2 0z"/><path d="M7.8 20.4h8.4"/><path d="M8.4 7.9h7.2" stroke-dasharray="2 2.8" stroke-opacity=".7"/>');
-}
 function renderMarket(){
   leaveWork(); S.scene = 'market'; stopBGM(); startBGM('room');
   const el = $('marketList'); el.innerHTML = '';
   for(const meal of MEALS){
     const broke = LIFE.money < meal.cost;
     const b = document.createElement('button'); b.className = 'card2'; b.disabled = broke;
-    b.innerHTML = `<div class="cn"><span class="ci">${mealIcon(meal.id)}</span>${meal.n}</div><div class="cd">${meal.d}</div>` +
+    b.innerHTML = `<div class="cn">${meal.n}</div><div class="cd">${meal.d}</div>` +
       `<div class="cm"><span class="cw">${meal.cost?('-'+yen(meal.cost)):'¥0'}</span>` +
       `<span class="ct">${stat('体力', meal.stamina, 's-stam')}${stat('体調', meal.health, 's-health')}</span></div>` +
       (broke ? '<div class="lock">お金が足りない</div>' : '');
@@ -2499,7 +2457,7 @@ const ENDINGS = {
   burnout: {t:'燃　え　尽　き', c:'#c78bff', x:'ある朝、体は動くのに、どうしても布団から出られなかった。\n数字は増えても、心がついてこなかった。じゅんはしばらく休むことにした。'},
   survive: {t:'ま　だ　続　く', c:'#8ea0b2', x:'30日は越えた。引越し資金には届かなかったけれど、明日もラインは動く。\nじゅんはまた、週払いの部屋で朝を迎える。'},
   saved:   {t:'引 越 し 資 金', c:'#3fd18b', x:'毎週の家賃を払っても、10万円が手元に残った。\nこれで、週払いの部屋を出られる。じゅんは少しだけ、先のことを考えられるようになった。'},
-  hired:   {t:'正 社 員 登 用', c:'#ffb020', x:'「うちで正社員やらないか」— 主任がそう言った。\n番号を読み違えなくなった目と、休まなかった一ヶ月が、じゅんを拾い上げた。'},
+  hired:   {t:'正 社 員 登 用', c:'#ffb020', x:'「うちで正社員やらないか」。主任がそう言った。\n番号を読み違えなくなった目と、休まなかった一ヶ月が、じゅんを拾い上げた。'},
 };
 function ending(kind){
   LIFE.ended = true; leaveWork(); stopBGM();

@@ -1,0 +1,29 @@
+- snd/step1.mp3: 50 RPG sound effects / Kenney / CC0
+- snd/step2.mp3: 50 RPG sound effects / Kenney / CC0
+- snd/step3.mp3: 50 RPG sound effects / Kenney / CC0
+- snd/grab1.mp3: 100 CC0 SFX / rubberduck / CC0
+- snd/grab2.mp3: 100 CC0 SFX / rubberduck / CC0
+- snd/grab3.mp3: 100 CC0 SFX / rubberduck / CC0
+- snd/land1.mp3: 75 CC0 breaking / falling / hit sfx / rubberduck / CC0
+- snd/land2.mp3: 75 CC0 breaking / falling / hit sfx / rubberduck / CC0
+- snd/land3.mp3: 75 CC0 breaking / falling / hit sfx / rubberduck / CC0
+- snd/heavy1.mp3: 75 CC0 breaking / falling / hit sfx / rubberduck / CC0
+- snd/heavy2.mp3: 75 CC0 breaking / falling / hit sfx / rubberduck / CC0
+- snd/drop1.mp3: 75 CC0 breaking / falling / hit sfx / rubberduck / CC0
+- snd/drop2.mp3: 75 CC0 breaking / falling / hit sfx / rubberduck / CC0
+- snd/wrong.mp3: Interface Sounds / Kenney / CC0
+- snd/empty.mp3: Interface Sounds / Kenney / CC0
+- snd/beep.mp3: Interface Sounds / Kenney / CC0
+- snd/click.mp3: Interface Sounds / Kenney / CC0
+- snd/change.mp3: Interface Sounds / Kenney / CC0
+- snd/level.mp3: 85 Short music jingles / Kenney / CC0
+- snd/over.mp3: 85 Short music jingles / Kenney / CC0
+- snd/buy.mp3: 85 Short music jingles / Kenney / CC0
+- snd/bell.mp3: Bell dings/chimes / PWL / CC0
+- snd/coin.mp3: Coin Drop / Vinrax / CC0
+- snd/cash1.mp3: 50 RPG sound effects / Kenney / CC0
+- snd/cash2.mp3: 50 RPG sound effects / Kenney / CC0
+- snd/amb_line.mp3: 100 CC0 SFX #2 / rubberduck / CC0
+- snd/amb_street.mp3: 上の41〜65秒（静かな通り・車が1台通る）を1.5秒の重ね合わせで継ぎ目なしのループにしたもの（22.5秒・16kHz・WAV） / cori / Public domain
+- snd/bgm_room.mp3: Japanese Lofi HipHop Track / pickentcode / CC0
+- snd/bgm_store.mp3: quirky vendor / Bobjt / CC0（CC-BY 3.0 との選択）
