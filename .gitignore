@@ -1,7 +1,3 @@
-node_modules/
-*.log
+node_modules
+shots/
 .DS_Store
-Thumbs.db
-desktop.ini
-
-index.backup.html

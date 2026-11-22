@@ -2,9 +2,17 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<script id="ghMove">if(/\.github\.io$/.test(location.hostname)){location.replace('https://tom3games.com/play/sorting-line/'+location.search+location.hash)}</script>
+<link rel="canonical" href="https://tom3games.com/play/sorting-line/">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>アルバイターじゅん</title>
-<meta name="description" content="フリーターじゅんの一ヶ月。仕分け・レジ打ち・分別で日銭を稼ぎ、食べて、寝て、また働く。">
+<meta name="description" content="フリーターじゅんの一ヶ月。流れてくる荷物から自分の担当番号だけを抜く仕分けバイトで日銭を稼ぎ、食べて寝てまた働く。30日で10万円貯めてこの部屋を出られるか。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="アルバイターじゅん">
+<meta property="og:description" content="フリーターじゅんの一ヶ月。流れてくる荷物から自分の担当番号だけを抜く仕分けバイトで日銭を稼ぎ、食べて寝てまた働く。30日で10万円貯めてこの部屋を出られるか。">
+<meta property="og:image" content="https://tom3games.com/play/sorting-line/og.png">
+<meta property="og:url" content="https://tom3games.com/play/sorting-line/">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0e1218">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e1218'/%3E%3Cpath d='M6 11 16 6.5 26 11v10L16 25.5 6 21z' fill='%23c48d52' stroke='%23f0c489' stroke-width='1.4' stroke-linejoin='round'/%3E%3Cpath d='M6 11 16 15.5 26 11M16 15.5v10' stroke='%23f0c489' stroke-width='1.4' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
@@ -2539,7 +2547,10 @@ if(LIFE.ended || LIFE.day > RULES.days) newLife();
 else { if(!LIFE.event) LIFE.event = '家賃は毎週やってくる。30日で10万貯めて、この週払いの部屋を出たい。'; renderHome(); }
 updateHUD();
 requestAnimationFrame(loop);
+window.__sorting = { ending }; // 検査用（最後の画面を出す）
+window.__sortingReady = true;
 })();
 </script>
+<script src="support.js?v=1" data-ja="缶コーヒー" data-en="a can of coffee"></script>
 </body>
 </html>
