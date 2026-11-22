@@ -1,3 +1,8 @@
 node_modules
+*.log
 shots/
 .DS_Store
+Thumbs.db
+desktop.ini
+
+index.backup.html
