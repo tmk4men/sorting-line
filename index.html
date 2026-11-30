@@ -229,6 +229,10 @@
   .btn.ghost{background:rgba(20,27,35,.7);color:var(--text);border:1px solid var(--line);box-shadow:none;font-weight:800;letter-spacing:.1em;padding:14px 26px}
   .btn.ghost:active{transform:translateY(2px);box-shadow:none}
   .btn.block{width:100%}
+  .rrow{display:flex;gap:10px;align-items:stretch;width:100%}
+  .rrow .btn{flex:1;min-width:0}
+  .xSq{flex:none;width:54px;display:grid;place-items:center;background:#000;color:#fff;border-radius:12px;box-shadow:0 4px 0 #333;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .xSq svg{width:44%;height:44%;fill:currentColor}
 
   /* result card */
   .modal{max-width:560px;width:100%;margin:auto;display:flex;flex-direction:column;gap:16px;align-items:center}
@@ -502,7 +506,7 @@
             <div class="prow mini stat"><span>処理 <b id="rCount">0</b>個　最高コンボ <b id="rCombo">0</b>　正確 <b id="rAcc">-</b></span><span>Lv <b id="rLv">1</b></span></div>
           </div>
                     <div class="best" id="rXp"></div>
-          <button class="btn block" id="btnBackHome">部 屋 に 戻 る</button>
+          <div class="rrow"><button class="btn block" id="btnBackHome">部 屋 に 戻 る</button><a id="xShift" class="xSq" target="_blank" rel="noopener" aria-label="Xでポスト"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a></div>
         </div>
       </div>
     </div>
@@ -554,7 +558,7 @@
             <div><span class="k">総処理数</span><span class="v" id="eTotal">0</span></div>
           </div>
           <div class="best" id="eBest"></div>
-          <button class="btn block" id="btnRestart">は じ め か ら</button>
+          <div class="rrow"><button class="btn block" id="btnRestart">は じ め か ら</button><a id="xEnd" class="xSq" target="_blank" rel="noopener" aria-label="Xでポスト"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a></div>
         </div>
       </div>
     </div>
@@ -2128,6 +2132,7 @@ function saveRecord(r){ try{ localStorage.setItem(REC_KEY, JSON.stringify(r)); }
 function gainXp(n){ LIFE.xp += n; let up = 0; while(LIFE.xp >= xpNeed(LIFE.lv)){ LIFE.xp -= xpNeed(LIFE.lv); LIFE.lv++; up++; } return up; }
 
 const SCREENS = ['ovHome','ovWork','ovPlay','ovShop','ovShift','ovMarket','ovDay','ovEnd'];
+function setX(id, text){ const a = $(id); if(a) a.href = 'https://x.com/intent/post?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent('https://tom3games.com/play/sorting-line/'); }
 function showScreen(id){ SCREENS.forEach(s => $(s).classList.toggle('hide', s !== id)); if(id) $(id).scrollTop = 0; }
 function hideAll(){ SCREENS.forEach(s => $(s).classList.add('hide')); }
 function leaveWork(){ document.body.classList.remove('playing','jobSort','jobSwipe','jobReg'); S.running = false; }
@@ -2377,6 +2382,7 @@ function endWork(){
   $('rLv').textContent     = LIFE.lv;
   $('rXp').textContent = up > 0 ? `アルバイターLv ${LIFE.lv} に上がった！時給 ${Math.round(wageRate()*100)}%` : `経験値 +${gained}`;
 
+  setX('xShift', `アルバイターじゅんで本日の日給 ${yen(total)}（${S.cleared}個処理・最高コンボ ${S.bestCombo}）`);
   const forced = LIFE.shifts >= RULES.maxShifts;
   $('btnBackHome').textContent = forced ? 'ス ー パ ー へ' : '部 屋 に 戻 る';
   saveLife();
@@ -2468,6 +2474,7 @@ function ending(kind){
   if(isBest) saveRecord({money:LIFE.money, day:LIFE.day, lv:LIFE.lv, kind});
   $('eBest').textContent = isBest ? `自己ベスト更新　${yen(LIFE.money)}` : `自己ベスト　${yen(rec.money)}（Lv${rec.lv}）`;
   try{ localStorage.removeItem(SAVE_KEY); }catch(e){}
+  setX('xEnd', `アルバイターじゅんで ${LIFE.day}日生き延びた。最終所持金 ${yen(LIFE.money)}（アルバイターLv ${LIFE.lv}）`);
   S.scene = 'room'; showScreen('ovEnd');
 }
 function newLife(){
